@@ -1,0 +1,1395 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>لوحة التحكم - Disha_fit</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #FF8C42;
+            --primary-dark: #E67E2F;
+            --secondary: #5B9BD5;
+            --secondary-dark: #4A89C4;
+            --success: #4CAF50;
+            --danger: #dc3545;
+            --light: #f8f9fa;
+            --lighter: #f5f5f5;
+            --border: #e0e0e0;
+            --text: #333;
+            --text-light: #666;
+            --shadow: 0 4px 15px rgba(0,0,0,0.08);
+            --shadow-lg: 0 8px 30px rgba(0,0,0,0.12);
+        }
+
+        html {
+            font-size: 16px;
+        }
+
+        /* ===== MOBILE: 320px ===== */
+        @media (max-width: 480px) {
+            html {
+                font-size: 14px;
+            }
+        }
+
+        /* ===== TABLET: 481px - 768px ===== */
+        @media (min-width: 481px) and (max-width: 768px) {
+            html {
+                font-size: 15px;
+            }
+        }
+
+        /* ===== DESKTOP: 769px+ ===== */
+        @media (min-width: 769px) {
+            html {
+                font-size: 16px;
+            }
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: var(--text);
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* ===== LOGIN PAGE ===== */
+        .login-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 1rem;
+        }
+
+        .login-box {
+            background: white;
+            padding: 2.5rem 2rem;
+            border-radius: 1.25rem;
+            box-shadow: var(--shadow-lg);
+            text-align: center;
+            width: 100%;
+            max-width: 26.25rem;
+            animation: slideUp 0.5s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(1.875rem);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .login-box h1 {
+            color: var(--primary);
+            margin-bottom: 0.625rem;
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        @media (max-width: 480px) {
+            .login-box h1 {
+                font-size: 1.75rem;
+            }
+        }
+
+        @media (min-width: 768px) {
+            .login-box h1 {
+                font-size: 2.5rem;
+            }
+        }
+
+        .login-box p {
+            color: var(--text-light);
+            margin-bottom: 2rem;
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        .login-box input {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            margin-bottom: 1.25rem;
+            border: 2px solid var(--border);
+            border-radius: 0.75rem;
+            font-family: 'Cairo', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: #fafafa;
+        }
+
+        .login-box input:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: white;
+            box-shadow: 0 0 0 3px rgba(255, 140, 66, 0.1);
+        }
+
+        .login-box button {
+            width: 100%;
+            padding: 0.875rem;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            border: none;
+            border-radius: 0.75rem;
+            font-family: 'Cairo', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .login-box button:hover {
+            transform: translateY(-0.125rem);
+            box-shadow: 0 0.375rem 1.25rem rgba(255, 140, 66, 0.4);
+        }
+
+        .login-box button:active {
+            transform: translateY(0);
+        }
+
+        /* ===== APP CONTAINER ===== */
+        .app-container {
+            display: none;
+            min-height: 100vh;
+            padding: 1rem;
+        }
+
+        @media (min-width: 481px) {
+            .app-container {
+                padding: 1.5rem;
+            }
+        }
+
+        @media (min-width: 769px) {
+            .app-container {
+                padding: 2rem;
+            }
+        }
+
+        .app-container.active {
+            display: block;
+        }
+
+        .container {
+            max-width: 87.5rem;
+            margin: 0 auto;
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            background: white;
+            padding: 1.25rem;
+            border-radius: 1rem;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            border-top: 4px solid var(--primary);
+        }
+
+        @media (min-width: 481px) {
+            header {
+                padding: 1.5rem;
+                margin-bottom: 2rem;
+                gap: 1rem;
+            }
+        }
+
+        @media (min-width: 769px) {
+            header {
+                padding: 1.875rem 2rem;
+                gap: 1.5rem;
+            }
+        }
+
+        h1 {
+            color: var(--primary);
+            font-size: 1.5rem;
+            margin: 0;
+            font-weight: 700;
+            flex: 1 1 auto;
+            min-width: 12.5rem;
+        }
+
+        @media (min-width: 481px) {
+            h1 {
+                font-size: 1.875rem;
+            }
+        }
+
+        @media (min-width: 769px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+        }
+
+        @media (min-width: 481px) {
+            .header-actions {
+                gap: 0.75rem;
+            }
+        }
+
+        button {
+            padding: 0.625rem 1rem;
+            border: none;
+            border-radius: 0.625rem;
+            cursor: pointer;
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.875rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            min-height: 2.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.375rem;
+            white-space: nowrap;
+        }
+
+        @media (min-width: 481px) {
+            button {
+                padding: 0.75rem 1.25rem;
+                font-size: 0.9375rem;
+            }
+        }
+
+        @media (min-width: 769px) {
+            button {
+                padding: 0.75rem 1.5rem;
+                font-size: 1rem;
+            }
+        }
+
+        button:hover {
+            transform: translateY(-0.125rem);
+            box-shadow: 0 0.375rem 1.25rem rgba(0,0,0,0.15);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, var(--secondary), var(--secondary-dark));
+            color: white;
+        }
+
+        .btn-logout {
+            background: linear-gradient(135deg, var(--danger), #c82333);
+            color: white;
+        }
+
+        .btn-approve {
+            background: linear-gradient(135deg, var(--success), #45a049);
+            color: white;
+        }
+
+        .btn-reject {
+            background: linear-gradient(135deg, var(--danger), #c82333);
+            color: white;
+        }
+
+        /* ===== STATS GRID ===== */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        @media (min-width: 481px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1.25rem;
+                margin-bottom: 2.5rem;
+            }
+        }
+
+        @media (min-width: 769px) {
+            .stats-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 1.5rem;
+                margin-bottom: 2rem;
+            }
+        }
+
+        @media (min-width: 1025px) {
+            .stats-grid {
+                grid-template-columns: repeat(5, 1fr);
+                gap: 1.25rem;
+            }
+        }
+
+        .stat-card {
+            background: white;
+            padding: 1.25rem;
+            border-radius: 1rem;
+            box-shadow: var(--shadow);
+            border-top: 4px solid var(--primary);
+            transition: all 0.3s ease;
+            overflow: hidden;
+            position: relative;
+        }
+
+        @media (min-width: 481px) {
+            .stat-card {
+                padding: 1.5rem;
+                border-radius: 1.125rem;
+            }
+        }
+
+        @media (min-width: 769px) {
+            .stat-card {
+                padding: 1.875rem;
+                border-radius: 1.25rem;
+            }
+        }
+
+        .stat-card:hover {
+            transform: translateY(-0.3125rem);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255, 140, 66, 0.05), transparent);
+            pointer-events: none;
+        }
+
+        .stat-card h3 {
+            color: var(--text-light);
+            font-size: 0.75rem;
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+        }
+
+        @media (min-width: 481px) {
+            .stat-card h3 {
+                font-size: 0.875rem;
+                margin-bottom: 1rem;
+            }
+        }
+
+        @media (min-width: 769px) {
+            .stat-card h3 {
+                font-size: 0.9375rem;
+                margin-bottom: 1rem;
+            }
+        }
+
+        .stat-card .number {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        @media (min-width: 481px) {
+            .stat-card .number {
+                font-size: 2rem;
+            }
+        }
+
+        @media (min-width: 769px) {
+            .stat-card .number {
+                font-size: 2.25rem;
+            }
+        }
+
+        /* ===== FILTERS ===== */
+        .filters {
+            background: white;
+            padding: 1rem;
+            border-radius: 1rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow);
+            display: grid;
+            gap: 0.75rem;
+            grid-template-columns: 1fr;
+        }
+
+        @media (min-width: 481px) {
+            .filters {
+                padding: 1.25rem;
+                border-radius: 1.125rem;
+                gap: 1rem;
+                grid-template-columns: 1fr 1fr;
+                margin-bottom: 2rem;
+            }
+        }
+
+        @media (min-width: 769px) {
+            .filters {
+                padding: 1.25rem 1.5rem;
+                gap: 1rem;
+                grid-template-columns: 1fr 12.5rem 8.75rem;
+                align-items: end;
+                margin-bottom: 2rem;
+            }
+        }
+
+        input, select {
+            padding: 0.75rem 0.875rem;
+            border: 2px solid var(--border);
+            border-radius: 0.625rem;
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.9375rem;
+            transition: all 0.3s ease;
+            background: #fafafa;
+            min-height: 2.75rem;
+            width: 100%;
+        }
+
+        @media (min-width: 481px) {
+            input, select {
+                padding: 0.75rem 0.875rem;
+                font-size: 1rem;
+                border-radius: 0.625rem;
+            }
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: white;
+            box-shadow: 0 0 0 3px rgba(255, 140, 66, 0.1);
+        }
+
+        select {
+            cursor: pointer;
+        }
+
+        /* ===== TABLE CONTAINER ===== */
+        .table-container {
+            background: white;
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        @media (min-width: 481px) {
+            .table-container {
+                border-radius: 1.125rem;
+            }
+        }
+
+        @media (min-width: 769px) {
+            .table-container {
+                border-radius: 1.25rem;
+            }
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 100%;
+        }
+
+        thead {
+            background: linear-gradient(135deg, var(--light), #e8eef5);
+            border-bottom: 2px solid var(--border);
+            position: sticky;
+            top: 0;
+        }
+
+        th {
+            padding: 1rem;
+            text-align: right;
+            font-weight: 700;
+            color: var(--text);
+            font-size: 0.8125rem;
+            letter-spacing: 0.3px;
+        }
+
+        @media (min-width: 481px) {
+            th {
+                padding: 1.125rem;
+                font-size: 0.875rem;
+            }
+        }
+
+        @media (min-width: 769px) {
+            th {
+                padding: 1.25rem;
+                font-size: 0.9375rem;
+            }
+        }
+
+        td {
+            padding: 0.875rem;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.8125rem;
+        }
+
+        @media (min-width: 481px) {
+            td {
+                padding: 1rem;
+                font-size: 0.875rem;
+            }
+        }
+
+        @media (min-width: 769px) {
+            td {
+                padding: 1.25rem;
+                font-size: 0.9375rem;
+            }
+        }
+
+        tbody tr {
+            transition: all 0.2s ease;
+        }
+
+        tbody tr:hover {
+            background: #fafafa;
+        }
+
+        /* ===== STATUS BADGE ===== */
+        .status-badge {
+            display: inline-block;
+            padding: 0.375rem 0.875rem;
+            border-radius: 1.25rem;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.2px;
+        }
+
+        @media (min-width: 481px) {
+            .status-badge {
+                padding: 0.375rem 1rem;
+                font-size: 0.8125rem;
+            }
+        }
+
+        .status-pending {
+            background: linear-gradient(135deg, #fff3cd, #ffe69c);
+            color: #856404;
+        }
+
+        .status-approved {
+            background: linear-gradient(135deg, #d1e7dd, #c3e6cb);
+            color: #0f5132;
+        }
+
+        .status-rejected {
+            background: linear-gradient(135deg, #f8d7da, #f5c6cb);
+            color: #842029;
+        }
+
+        /* ===== ACTION BUTTONS ===== */
+        .action-buttons {
+            display: flex;
+            gap: 0.375rem;
+            flex-wrap: wrap;
+        }
+
+        @media (min-width: 481px) {
+            .action-buttons {
+                gap: 0.5rem;
+            }
+        }
+
+        .action-buttons button {
+            padding: 0.375rem 0.75rem;
+            font-size: 0.7rem;
+            flex: 1 1 auto;
+            min-width: 3.75rem;
+        }
+
+        @media (min-width: 481px) {
+            .action-buttons button {
+                padding: 0.5rem 0.875rem;
+                font-size: 0.75rem;
+                min-width: 4.375rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .action-buttons {
+                flex-direction: column;
+                gap: 0.25rem;
+            }
+
+            .action-buttons button {
+                width: 100%;
+                min-width: auto;
+                padding: 0.5rem;
+            }
+        }
+
+        /* ===== MODAL ===== */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.4);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            overflow-y: auto;
+            padding: 0.75rem;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @media (min-width: 481px) {
+            .modal {
+                padding: 1rem;
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 1rem;
+            max-width: 40.625rem;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            margin: auto;
+            box-shadow: var(--shadow-lg);
+            animation: slideInUp 0.3s ease;
+        }
+
+        @media (min-width: 481px) {
+            .modal-content {
+                padding: 2rem;
+                border-radius: 1.125rem;
+            }
+        }
+
+        @media (min-width: 769px) {
+            .modal-content {
+                padding: 2.5rem;
+                border-radius: 1.25rem;
+            }
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(1.875rem);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 1rem;
+        }
+
+        @media (min-width: 481px) {
+            .modal-header {
+                margin-bottom: 1.75rem;
+                padding-bottom: 1.125rem;
+            }
+        }
+
+        .modal-header h2 {
+            color: var(--primary);
+            margin: 0;
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        @media (min-width: 481px) {
+            .modal-header h2 {
+                font-size: 1.5rem;
+            }
+        }
+
+        @media (min-width: 769px) {
+            .modal-header h2 {
+                font-size: 1.75rem;
+            }
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-light);
+            padding: 0;
+            min-height: auto;
+            transition: all 0.3s ease;
+        }
+
+        .close-btn:hover {
+            color: var(--primary);
+            transform: rotate(90deg);
+        }
+
+        .info-section {
+            background: linear-gradient(135deg, #fafafa, #f0f0f0);
+            padding: 1rem;
+            border-radius: 0.75rem;
+            margin-bottom: 1rem;
+            border-right: 3px solid var(--primary);
+        }
+
+        @media (min-width: 481px) {
+            .info-section {
+                padding: 1.25rem;
+                border-radius: 0.875rem;
+                margin-bottom: 1.25rem;
+            }
+        }
+
+        .info-section p {
+            margin: 0.625rem 0;
+            line-height: 1.75;
+            font-size: 0.875rem;
+        }
+
+        @media (min-width: 481px) {
+            .info-section p {
+                font-size: 0.9375rem;
+            }
+        }
+
+        .info-section strong {
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .img-container {
+            margin: 1.5rem 0;
+            text-align: center;
+        }
+
+        @media (min-width: 481px) {
+            .img-container {
+                margin: 2rem 0;
+            }
+        }
+
+        .img-container label {
+            display: block;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            color: var(--primary);
+            font-size: 0.875rem;
+            letter-spacing: 0.3px;
+        }
+
+        @media (min-width: 481px) {
+            .img-container label {
+                font-size: 0.9375rem;
+            }
+        }
+
+        .img-preview {
+            max-width: 100%;
+            max-height: 21.875rem;
+            border-radius: 0.75rem;
+            cursor: zoom-in;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            border: 2px solid var(--border);
+        }
+
+        @media (min-width: 481px) {
+            .img-preview {
+                max-height: 25rem;
+                border-radius: 0.875rem;
+            }
+        }
+
+        .img-preview:hover {
+            transform: scale(1.02);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .modal-actions {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.75rem;
+            margin-top: 1.5rem;
+            padding-top: 1.25rem;
+            border-top: 2px solid var(--border);
+        }
+
+        @media (min-width: 481px) {
+            .modal-actions {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1rem;
+                margin-top: 2rem;
+                padding-top: 1.5rem;
+            }
+        }
+
+        @media (min-width: 769px) {
+            .modal-actions {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .modal-actions button {
+            width: 100%;
+        }
+
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        @media (min-width: 481px) {
+            .form-group {
+                margin-bottom: 1.5rem;
+            }
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+            color: var(--text);
+            font-size: 0.875rem;
+            letter-spacing: 0.2px;
+        }
+
+        @media (min-width: 481px) {
+            .form-group label {
+                font-size: 0.9375rem;
+            }
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.75rem 0.875rem;
+            border: 2px solid var(--border);
+            border-radius: 0.625rem;
+            min-height: 2.75rem;
+        }
+
+        @media (min-width: 481px) {
+            .form-group input {
+                padding: 0.875rem 1rem;
+            }
+        }
+
+        /* ===== ACCESSIBILITY ===== */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+
+        /* ===== SCROLLBAR ===== */
+        ::-webkit-scrollbar {
+            width: 0.5rem;
+            height: 0.5rem;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 0.25rem;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary-dark);
+        }
+    </style>
+</head>
+<body>
+    <!-- LOGIN PAGE -->
+    <div id="loginPage" class="login-container">
+        <div class="login-box">
+            <h1>💪 Disha_fit</h1>
+            <p>لوحة التحكم الإدارية</p>
+            <input type="password" id="passwordInput" placeholder="أدخل كلمة المرور">
+            <button onclick="login()">🔓 دخول</button>
+        </div>
+    </div>
+
+    <!-- APP PAGE -->
+    <div id="appPage" class="app-container">
+        <div class="container">
+            <header>
+                <h1>💪 Disha_fit</h1>
+                <div class="header-actions">
+                    <button class="btn-secondary" onclick="refreshPage()" title="تحديث الصفحة">🔄</button>
+                    <button class="btn-primary" onclick="openPasswordModal()" title="تغيير كلمة المرور">🔐</button>
+                    <button class="btn-logout" onclick="logout()">🚪</button>
+                </div>
+            </header>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>📊 الطلبات</h3>
+                    <div class="number" id="total">0</div>
+                </div>
+                <div class="stat-card">
+                    <h3>⏳ الانتظار</h3>
+                    <div class="number" id="pending">0</div>
+                </div>
+                <div class="stat-card">
+                    <h3>✅ مقبول</h3>
+                    <div class="number" id="approved">0</div>
+                </div>
+                <div class="stat-card">
+                    <h3>❌ مرفوض</h3>
+                    <div class="number" id="rejected">0</div>
+                </div>
+                <div class="stat-card">
+                    <h3>💰 الإيرادات</h3>
+                    <div class="number" id="revenue">0</div>
+                </div>
+            </div>
+
+            <div class="filters">
+                <input type="text" id="searchInput" placeholder="🔍 ابحث..." onkeyup="filterTable()">
+                <select id="statusFilter" onchange="filterTable()">
+                    <option value="">الكل</option>
+                    <option value="pending">⏳ قيد الانتظار</option>
+                    <option value="approved">✅ مقبول</option>
+                    <option value="rejected">❌ مرفوض</option>
+                </select>
+                <button class="btn-secondary" onclick="exportToCSV()">📥 تصدير</button>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>الاسم</th>
+                            <th>الهاتف</th>
+                            <th>الباقة</th>
+                            <th>السعر</th>
+                            <th>الحالة</th>
+                            <th>إجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ordersBody">
+                        <tr><td colspan="6">جاري التحميل...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- ORDER DETAILS MODAL -->
+    <div id="orderModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>📋 تفاصيل الطلب</h2>
+                <button onclick="closeOrderModal()" class="close-btn">✕</button>
+            </div>
+            <div id="orderDetails"></div>
+            <div class="modal-actions">
+                <button class="btn-approve" onclick="approveOrder()">✅ قبول</button>
+                <button class="btn-reject" onclick="rejectOrder()">❌ رفض</button>
+                <button class="btn-secondary" onclick="closeOrderModal()">إغلاق</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- IMAGE ZOOM MODAL -->
+    <div id="imageModal" class="modal">
+        <div style="position: relative; display: flex; align-items: center; justify-content: center; width: 100%;">
+            <button onclick="closeImageModal()" class="close-btn" style="position: absolute; top: 0.625rem; right: 0.625rem; z-index: 10;">✕</button>
+            <img id="fullImage" src="" alt="صورة مكبرة" style="max-width: 100%; max-height: 85vh; border-radius: 0.75rem; box-shadow: var(--shadow-lg);">
+        </div>
+    </div>
+
+    <!-- PASSWORD CHANGE MODAL -->
+    <div id="passwordModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>🔐 تغيير كلمة المرور</h2>
+                <button onclick="closePasswordModal()" class="close-btn">✕</button>
+            </div>
+            <div class="form-group">
+                <label>كلمة المرور الحالية *</label>
+                <input type="password" id="currentPassword" placeholder="أدخل كلمة المرور الحالية">
+            </div>
+            <div class="form-group">
+                <label>كلمة المرور الجديدة *</label>
+                <input type="password" id="newPassword" placeholder="أدخل كلمة المرور الجديدة">
+            </div>
+            <div class="form-group">
+                <label>تأكيد كلمة المرور الجديدة *</label>
+                <input type="password" id="confirmPassword" placeholder="أدخل تأكيد كلمة المرور">
+            </div>
+            <div class="modal-actions">
+                <button class="btn-primary" onclick="changePassword()">✅ تحديث</button>
+                <button class="btn-secondary" onclick="closePasswordModal()">إلغاء</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // تحديد API URL بناءً على البيئة
+        const API_URL = window.location.hostname === 'localhost' 
+            ? 'http://localhost:5000/api' 
+            : `${window.location.origin}/api`;
+        
+        let allOrders = [];
+        let currentOrderId = null;
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const logged = sessionStorage.getItem('admin_logged_in');
+            if (logged === 'true') {
+                showApp();
+                loadOrders();
+                loadStats();
+            }
+        });
+
+        function login() {
+            const password = document.getElementById('passwordInput').value;
+            if (!password) {
+                alert('أدخل كلمة المرور');
+                return;
+            }
+
+            fetch(API_URL + '/auth/verify', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ password })
+            })
+            .then(r => r.json())
+            .then(d => {
+                if (d.valid) {
+                    sessionStorage.setItem('admin_logged_in', 'true');
+                    showApp();
+                    loadOrders();
+                    loadStats();
+                } else {
+                    alert('كلمة المرور غير صحيحة');
+                }
+            })
+            .catch(e => {
+                console.error('خطأ:', e);
+                alert('خطأ في الاتصال بالسيرفر');
+            });
+        }
+
+        function showApp() {
+            document.getElementById('loginPage').style.display = 'none';
+            document.getElementById('appPage').classList.add('active');
+        }
+
+        function logout() {
+            if (confirm('هل تريد الخروج؟')) {
+                sessionStorage.removeItem('admin_logged_in');
+                location.reload();
+            }
+        }
+
+        function refreshPage() {
+            location.reload();
+        }
+
+        function loadOrders() {
+            fetch(API_URL + '/orders')
+            .then(r => r.json())
+            .then(d => {
+                allOrders = d || [];
+                displayOrders(allOrders);
+            })
+            .catch(e => {
+                console.error('خطأ في تحميل الطلبات:', e);
+                alert('خطأ في تحميل الطلبات');
+            });
+        }
+
+        function displayOrders(orders) {
+            const tbody = document.getElementById('ordersBody');
+            if (!orders || orders.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6">لا توجد طلبات</td></tr>';
+                return;
+            }
+
+            let html = '';
+            for (let order of orders) {
+                const status = order.status === 'processing' ? 'approved' : (order.status === 'cancelled' ? 'rejected' : 'pending');
+                const statusLabel = status === 'approved' ? '✅ مقبول' : (status === 'rejected' ? '❌ مرفوض' : '⏳ قيد الانتظار');
+                
+                html += '<tr>';
+                html += '<td>' + (order.name || '-') + '</td>';
+                html += '<td>' + (order.phone || '-') + '</td>';
+                html += '<td>' + (order.package || '-') + '</td>';
+                html += '<td>' + (order.price || '0') + ' ج.م</td>';
+                html += '<td><span class="status-badge status-' + status + '">' + statusLabel + '</span></td>';
+                html += '<td>';
+                html += '<div class="action-buttons">';
+                html += '<button class="btn-primary" onclick="viewOrderDetails(' + order.id + ')">عرض</button>';
+                html += '<button class="btn-logout" onclick="deleteOrder(' + order.id + ')">حذف</button>';
+                html += '</div>';
+                html += '</td>';
+                html += '</tr>';
+            }
+            tbody.innerHTML = html;
+        }
+
+        function viewOrderDetails(id) {
+            const order = allOrders.find(o => o.id === id);
+            if (!order) return;
+
+            currentOrderId = id;
+            const status = order.status === 'processing' ? '✅ مقبول' : (order.status === 'cancelled' ? '❌ مرفوض' : '⏳ قيد الانتظار');
+            
+            let html = `
+                <div class="info-section">
+                    <p><strong>👤 الاسم:</strong> ${order.name || '-'}</p>
+                    <p><strong>📱 الهاتف:</strong> ${order.phone || '-'}</p>
+                    <p><strong>📧 البريد:</strong> ${order.email || 'لم يتم تحديده'}</p>
+                    <p><strong>📦 الباقة:</strong> ${order.package || '-'}</p>
+                    <p><strong>💵 السعر:</strong> ${order.price || '0'} ج.م</p>
+                </div>
+
+                <div class="info-section">
+                    <p><strong>⚖️ الوزن:</strong> ${order.weight || 'لم يتم تحديده'} كجم</p>
+                    <p><strong>📏 الطول:</strong> ${order.height || 'لم يتم تحديده'} سم</p>
+                    <p><strong>🎯 الهدف:</strong> ${order.goal || 'لم يتم تحديده'}</p>
+                    <p><strong>📊 الحالة:</strong> ${status}</p>
+                </div>
+            `;
+
+            if (order.image_body) {
+                html += `
+                    <div class="img-container">
+                        <label>📸 صورة الجسم</label>
+                        <img src="${order.image_body}" alt="صورة الجسم" class="img-preview" onclick="zoomImage('${order.image_body}')">
+                    </div>
+                `;
+            }
+
+            if (order.image_payment) {
+                html += `
+                    <div class="img-container">
+                        <label>🏦 صورة إثبات التحويل</label>
+                        <img src="${order.image_payment}" alt="صورة التحويل" class="img-preview" onclick="zoomImage('${order.image_payment}')">
+                    </div>
+                `;
+            }
+
+            document.getElementById('orderDetails').innerHTML = html;
+            document.getElementById('orderModal').classList.add('active');
+        }
+
+        function closeOrderModal() {
+            document.getElementById('orderModal').classList.remove('active');
+            currentOrderId = null;
+        }
+
+        function zoomImage(src) {
+            document.getElementById('fullImage').src = src;
+            document.getElementById('imageModal').classList.add('active');
+        }
+
+        function closeImageModal() {
+            document.getElementById('imageModal').classList.remove('active');
+        }
+
+        function approveOrder() {
+            if (!currentOrderId) return;
+            updateStatus(currentOrderId, 'processing');
+            closeOrderModal();
+            setTimeout(() => { loadOrders(); loadStats(); }, 500);
+        }
+
+        function rejectOrder() {
+            if (!currentOrderId) return;
+            updateStatus(currentOrderId, 'cancelled');
+            closeOrderModal();
+            setTimeout(() => { loadOrders(); loadStats(); }, 500);
+        }
+
+        function loadStats() {
+            fetch(API_URL + '/stats')
+            .then(r => r.json())
+            .then(d => {
+                const approved = d.processing || 0;
+                const rejected = d.cancelled || 0;
+                const revenue = d.revenue || 0;
+                
+                document.getElementById('total').textContent = d.total || 0;
+                document.getElementById('pending').textContent = d.pending || 0;
+                document.getElementById('approved').textContent = approved;
+                document.getElementById('rejected').textContent = rejected;
+                document.getElementById('revenue').textContent = (revenue || 0) + ' ج.م';
+            })
+            .catch(e => {
+                console.error('خطأ في تحميل الإحصائيات:', e);
+            });
+        }
+
+        function updateStatus(id, status) {
+            fetch(API_URL + '/orders/' + id + '/status', {
+                method: 'PATCH',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ status })
+            })
+            .then(r => r.json())
+            .then(d => {
+                loadOrders();
+                loadStats();
+            })
+            .catch(e => {
+                console.error('خطأ في تحديث الحالة:', e);
+                alert('خطأ في تحديث الحالة');
+            });
+        }
+
+        function deleteOrder(id) {
+            if (confirm('حذف هذا الطلب؟')) {
+                fetch(API_URL + '/orders/' + id, { 
+                    method: 'DELETE',
+                    headers: { 'Content-Type': 'application/json' }
+                })
+                .then(r => r.json())
+                .then(d => {
+                    loadOrders();
+                    loadStats();
+                })
+                .catch(e => {
+                    console.error('خطأ:', e);
+                    alert('خطأ في حذف الطلب');
+                });
+            }
+        }
+
+        function filterTable() {
+            const search = document.getElementById('searchInput').value.toLowerCase();
+            const statusFilter = document.getElementById('statusFilter').value;
+
+            const filtered = allOrders.filter(o => {
+                const matchSearch = !search || o.name.toLowerCase().includes(search) || o.phone.includes(search);
+                let status = o.status === 'processing' ? 'approved' : (o.status === 'cancelled' ? 'rejected' : 'pending');
+                const matchStatus = !statusFilter || status === statusFilter;
+                return matchSearch && matchStatus;
+            });
+
+            displayOrders(filtered);
+        }
+
+        function exportToCSV() {
+            if (!allOrders || allOrders.length === 0) {
+                alert('لا توجد بيانات');
+                return;
+            }
+
+            let csv = 'الاسم,الهاتف,الباقة,السعر,الحالة,الهدف,الوزن,الطول\n';
+            for (let o of allOrders) {
+                const status = o.status === 'processing' ? 'مقبول' : (o.status === 'cancelled' ? 'مرفوض' : 'قيد الانتظار');
+                csv += (o.name || '') + ',' + (o.phone || '') + ',' + (o.package || '') + ',' + (o.price || '0') + ',' + status + ',' + (o.goal || '') + ',' + (o.weight || '') + ',' + (o.height || '') + '\n';
+            }
+
+            const link = document.createElement('a');
+            link.href = 'data:text/csv;charset=utf-8,' + encodeURIComponent(csv);
+            link.download = 'orders_' + new Date().toISOString().slice(0, 10) + '.csv';
+            link.click();
+        }
+
+        function openPasswordModal() {
+            document.getElementById('passwordModal').classList.add('active');
+        }
+
+        function closePasswordModal() {
+            document.getElementById('passwordModal').classList.remove('active');
+            document.getElementById('currentPassword').value = '';
+            document.getElementById('newPassword').value = '';
+            document.getElementById('confirmPassword').value = '';
+        }
+
+        function changePassword() {
+            const current = document.getElementById('currentPassword').value;
+            const newPass = document.getElementById('newPassword').value;
+            const confirm = document.getElementById('confirmPassword').value;
+
+            if (!current || !newPass || !confirm) {
+                alert('الرجاء ملء جميع الحقول');
+                return;
+            }
+
+            if (newPass !== confirm) {
+                alert('كلمات المرور الجديدة غير متطابقة');
+                return;
+            }
+
+            if (newPass.length < 6) {
+                alert('كلمة المرور يجب أن تكون 6 أحرف على الأقل');
+                return;
+            }
+
+            fetch(API_URL + '/auth/change-password', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ currentPassword: current, newPassword: newPass })
+            })
+            .then(r => r.json())
+            .then(d => {
+                if (d.success) {
+                    alert('✅ تم تغيير كلمة المرور بنجاح');
+                    closePasswordModal();
+                } else {
+                    alert('❌ خطأ: ' + (d.error || 'فشل تغيير كلمة المرور'));
+                }
+            })
+            .catch(e => {
+                console.error('خطأ:', e);
+                alert('خطأ في الاتصال');
+            });
+        }
+</script>
+</body></html>
